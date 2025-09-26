@@ -1,0 +1,37 @@
+import pandas as pd
+
+# Load the dataset
+df = pd.read_excel("sales_box.xlsx")
+
+# Preview first 5 rows
+print(df.head())
+
+# Dataset info
+print(df.info())
+
+df['Date'] = pd.to_datetime(df['Date'])
+df = df.dropna()
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Sales over time
+plt.figure(figsize=(10,5))
+sns.lineplot(x='Date', y='Sales', data=df)
+plt.title("Sales Over Time")
+plt.show()
+
+# Sales by Region
+plt.figure(figsize=(8,5))
+sns.barplot(x='Region', y='Sales', data=df, estimator=sum)
+plt.title("Sales by Region")
+plt.show()
+
+# Profit vs Sales scatter
+plt.figure(figsize=(6,6))
+sns.scatterplot(x='Sales', y='Profit', hue='Region', data=df)
+plt.title("Profit vs Sales")
+plt.show()
+
+summary = df.groupby('Product')[['Sales', 'Profit']].sum()
+summary.to_excel("sales_summary.xlsx")
